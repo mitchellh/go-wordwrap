@@ -61,7 +61,8 @@ func WrapString(s string, lim uint) string {
 			wordBuf.WriteRune(char)
 			wordBufLen++
 
-			if current+wordBufLen+spaceBufLen > lim && wordBufLen < lim {
+			if current+wordBufLen+spaceBufLen > lim &&
+				(wordBufLen < lim || (wordBufLen == lim && current > 0)) {
 				buf.WriteRune('\n')
 				current = 0
 				spaceBuf.Reset()
