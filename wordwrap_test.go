@@ -36,6 +36,24 @@ func TestWrapString(t *testing.T) {
 			"foo\nbars\nbazzes",
 			4,
 		},
+		// A one-character line can hold exactly one single-character word.
+		{
+			"a b c",
+			"a\nb\nc",
+			1,
+		},
+		// Long words can exceed the limit but should start a new line.
+		{
+			"a longer é",
+			"a\nlonger\né",
+			1,
+		},
+		// Do not emit an empty line for an indented first word.
+		{
+			" a",
+			" a",
+			1,
+		},
 		// A word that would run beyond the width is wrapped.
 		{
 			"fo sop",
