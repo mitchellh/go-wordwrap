@@ -97,3 +97,28 @@ func TestWrapString(t *testing.T) {
 		}
 	}
 }
+
+func TestWrapStringNonbreakingSpaces(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		space       string
+		nonbreaking bool
+	}{
+		{"no-break space", "\u00a0", true},
+		{"figure space", "\u2007", true},
+		{"narrow no-break space", "\u202f", true},
+		{"thin space", "\u2009", false},
+		{"space", " ", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			input := "1" + tc.space + "234"
+			want := "1\n234"
+			if tc.nonbreaking {
+				want = input
+			}
+			if got := WrapString(input, 4); got != want {
+				t.Errorf("WrapString(%q, 4) = %q, want %q", input, got, want)
+			}
+		})
+	}
+}
