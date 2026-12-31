@@ -5,7 +5,15 @@ import (
 	"unicode"
 )
 
-const nbsp = 0xA0
+// isBreakableSpace reports whether r can separate words during wrapping.
+func isBreakableSpace(r rune) bool {
+	switch r {
+	case '\u00a0', '\u2007', '\u202f':
+		return false
+	default:
+		return unicode.IsSpace(r)
+	}
+}
 
 // WrapString wraps the given string within lim width in characters.
 //
@@ -44,7 +52,7 @@ func WrapString(s string, lim uint) string {
 			}
 			buf.WriteRune(char)
 			current = 0
-		} else if unicode.IsSpace(char) && char != nbsp {
+		} else if isBreakableSpace(char) {
 			if spaceBuf.Len() == 0 || wordBuf.Len() > 0 {
 				current += spaceBufLen + wordBufLen
 				spaceBuf.WriteTo(buf)
